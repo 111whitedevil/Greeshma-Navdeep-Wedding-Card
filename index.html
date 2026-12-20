@@ -6,7 +6,7 @@
   <title>Greeshma &amp; Navdeep | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-cream: #f4eadb;
@@ -33,6 +33,35 @@
 
     body.locked { overflow: hidden; height: 100vh; }
 
+    /* PAYMENT DUE WATERMARK */
+    .sample-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      pointer-events: none;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      align-content: space-around;
+      justify-items: center;
+      row-gap: 40px;
+    }
+
+    .sample-watermark span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(120, 35, 35, 0.22);
+      transform: rotate(-32deg);
+      white-space: nowrap;
+      user-select: none;
+      border: 1.5px solid rgba(120, 35, 35, 0.16);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
     .app {
       max-width: 440px;
       margin: 0 auto;
@@ -47,7 +76,7 @@
       position: fixed;
       top: 16px;
       right: calc(50% - 204px);
-      z-index: 900;
+      z-index: 960;
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -122,20 +151,20 @@
     /* Typography helpers */
     .eyebrow {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2.8px;
+      font-size: 9px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--brown-light);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .script-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 40px;
+      font-size: 36px;
       font-weight: 400;
       color: var(--brown);
       line-height: 1.15;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .line-divider {
@@ -200,7 +229,7 @@
       height: 100vh;
       width: 100%;
       background:
-        linear-gradient(180deg, rgba(244,234,219,0.22) 0%, rgba(244,234,219,0.45) 50%, rgba(244,234,219,0.32) 100%),
+        linear-gradient(180deg, rgba(244,234,219,0.18) 0%, rgba(244,234,219,0.34) 50%, rgba(244,234,219,0.22) 100%),
         url('hero-bg.gif') center/cover no-repeat;
       z-index: 0;
       pointer-events: none;
@@ -212,16 +241,23 @@
       margin-top: -100vh;
     }
 
+    /* SAFE ZONE: avoids left curtain/flowers/lamp & right gold frame */
     .royal-page {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 64px 28px;
+      padding: 72px 58px 68px 118px;
       background: transparent;
       position: relative;
       scroll-snap-align: start;
+    }
+
+    @media (max-width: 390px) {
+      .royal-page {
+        padding: 68px 46px 64px 96px;
+      }
     }
 
     .royal-stage::after {
@@ -234,6 +270,12 @@
       background: linear-gradient(to bottom, transparent, var(--bg-cream));
       z-index: 3;
       pointer-events: none;
+    }
+
+    .safe-inner {
+      width: 100%;
+      max-width: 248px;
+      margin: 0 auto;
     }
 
     /* Smooth Scroll Transition */
@@ -255,16 +297,24 @@
     }
 
     .invocation {
-      font-size: 20px;
+      font-size: 16.5px;
       font-weight: 600;
-      line-height: 1.4;
-      margin-bottom: 6px;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .shloka-text {
+      font-size: 11.5px;
+      font-style: italic;
+      color: var(--brown-light);
+      line-height: 1.35;
     }
 
     .hero-sub {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 2px;
+      font-size: 7.6px;
+      letter-spacing: 1.5px;
+      line-height: 1.6;
       text-transform: uppercase;
       color: var(--brown-light);
       margin: 12px 0 6px;
@@ -272,72 +322,71 @@
 
     .couple-name {
       font-family: 'Great Vibes', cursive;
-      font-size: 46px;
+      font-size: 38px;
       color: var(--brown);
-      line-height: 1.1;
-      margin: 2px 0 4px;
+      line-height: 1.08;
+      margin: 2px 0 3px;
     }
 
     .parents {
-      font-size: 14.5px;
+      font-size: 12px;
       font-style: italic;
       color: var(--brown-light);
       line-height: 1.35;
-      max-width: 310px;
       margin: 0 auto 2px;
     }
 
     .amp {
       font-family: 'Great Vibes', cursive;
-      font-size: 30px;
+      font-size: 24px;
       color: var(--gold);
-      margin: 6px 0 2px;
+      margin: 4px 0 2px;
     }
 
     .scroll-hint {
       position: absolute;
       bottom: 22px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-38%);
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 2.5px;
+      font-size: 8.5px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--brown-light);
       animation: bounce 1.8s infinite;
     }
 
     @keyframes bounce {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, 6px); }
+      0%, 100% { transform: translate(-38%, 0); }
+      50% { transform: translate(-38%, 6px); }
     }
 
-    /* Ornate Frame for Scratch to Reveal */
+    /* Compact Ornate Frame for Scratch to Reveal (fits clean center gap) */
     .scratch-frame {
       position: relative;
       width: 100%;
-      max-width: 336px;
-      margin: 18px auto 0;
-      padding: 12px;
+      max-width: 246px;
+      margin: 16px auto 0;
+      padding: 9px;
       border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      background: rgba(244, 234, 219, 0.72);
-      box-shadow: 0 10px 28px rgba(78, 54, 41, 0.14);
+      border-radius: 14px;
+      background: rgba(244, 234, 219, 0.85);
+      box-shadow: 0 8px 24px rgba(78, 54, 41, 0.14);
     }
 
     .scratch-frame::before {
       content: "";
       position: absolute;
-      inset: 5px;
+      inset: 4px;
       border: 1px solid rgba(184, 146, 90, 0.65);
-      border-radius: 14px;
+      border-radius: 11px;
       pointer-events: none;
     }
 
     .corner {
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: 22px;
+      height: 22px;
       z-index: 5;
       pointer-events: none;
       color: var(--gold);
@@ -350,9 +399,9 @@
     .scratch-wrap {
       position: relative;
       width: 100%;
-      height: 175px;
-      border-radius: 12px;
-      border: 1.5px solid var(--gold);
+      height: 138px;
+      border-radius: 9px;
+      border: 1.2px solid var(--gold);
       background: rgba(244, 234, 219, 0.96);
       overflow: hidden;
     }
@@ -364,20 +413,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 12px;
     }
 
     .scratch-date {
-      font-size: 30px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--brown);
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     .scratch-time {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      letter-spacing: 1px;
+      font-size: 8.5px;
+      letter-spacing: 0.8px;
       color: var(--brown-light);
     }
 
@@ -634,6 +683,18 @@
 </head>
 <body class="locked">
 
+  <!-- PAYMENT DUE WATERMARK (Remove after payment) -->
+  <div class="sample-watermark" aria-hidden="true">
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+    <span>SAMPLE PIECE • PAYMENT DUE</span>
+  </div>
+
   <!-- Background Music -->
   <audio id="bgMusic" loop preload="auto">
     <source src="wedding-music.mp3" type="audio/mpeg" />
@@ -656,30 +717,30 @@
       <div class="royal-pages-content">
         <!-- PAGE 1: FULL SCREEN HERO (Greeshma & Navdeep) -->
         <section class="royal-page" id="page1">
-          <div class="reveal visible">
+          <div class="reveal visible safe-inner">
             <div class="invocation">
               Shree Ganeshaya Namah
             </div>
-            <p style="font-size:13.5px; font-style:italic; color:var(--brown-light);">
+            <p class="shloka-text">
               Vakratunda Mahakaya Suryakoti Samaprabha,<br />
               Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada.
             </p>
 
-            <div class="hero-sub" style="margin-top:20px;">We request the honour of your presence at the wedding of</div>
+            <div class="hero-sub">We request the honour of your presence at the wedding of</div>
 
             <div class="couple-name">Greeshma</div>
-            <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Granddaughter of</div>
+            <div class="eyebrow" style="font-size:7.5px; margin-bottom:2px;">Granddaughter of</div>
             <div class="parents">Late Smt. Kamlabai &amp; Late Shri Baliramji Lad</div>
             <div class="parents">Daughter of Smt. Mamta &amp; Shri Sanjay Lad</div>
 
             <div class="amp">&amp;</div>
 
             <div class="couple-name">Navdeep</div>
-            <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Grandson of</div>
+            <div class="eyebrow" style="font-size:7.5px; margin-bottom:2px;">Grandson of</div>
             <div class="parents">Late Smt. Vimalbai &amp; Late Shri Sahebraoji Ingle</div>
             <div class="parents">Son of Smt. Anita &amp; Shri Jitendraji Ingle</div>
 
-            <div class="hero-sub" style="margin-top:18px;">
+            <div class="hero-sub" style="margin-top:14px;">
               As they begin their new journey together with your blessings and love.
             </div>
           </div>
@@ -688,7 +749,7 @@
 
         <!-- PAGE 2: FULL SCREEN SCRATCH TO REVEAL -->
         <section class="royal-page" id="page2">
-          <div class="reveal" style="width:100%;">
+          <div class="reveal safe-inner">
             <div class="eyebrow">A Date to Hold Close</div>
             <div class="script-title">Our forever begins</div>
 
@@ -716,7 +777,7 @@
 
               <div class="scratch-wrap">
                 <div class="scratch-content">
-                  <div class="eyebrow" style="margin-bottom:2px;">You're Invited!</div>
+                  <div class="eyebrow" style="margin-bottom:2px; font-size:7.5px;">You're Invited!</div>
                   <div class="scratch-date">January 27, 2027</div>
                   <div class="scratch-time">Wednesday • Shubh Vivah 12:34 PM</div>
                 </div>
@@ -1031,7 +1092,7 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = '#4e3629';
-      ctx.font = '500 12px Montserrat, sans-serif';
+      ctx.font = '500 10px Montserrat, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('SCRATCH TO REVEAL DATE', w / 2, h / 2 + 4);
     }
@@ -1060,7 +1121,7 @@
       var clientY = e.touches ? e.touches[0].clientY : e.clientY;
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(clientX - rect.left, clientY - rect.top, 26, 0, Math.PI * 2);
+      ctx.arc(clientX - rect.left, clientY - rect.top, 24, 0, Math.PI * 2);
       ctx.fill();
       checkReveal();
     }
