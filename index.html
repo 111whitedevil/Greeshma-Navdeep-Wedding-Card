@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ग्रीष्मा संग नवदीप | शुभ विवाह निमंत्रण</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #5a1220;
+      --deep-maroon: #360912;
+      --gold: #d4af37;
+      --soft-gold: #f1d98c;
+      --cream: #fcf7ee;
+      --card-bg: rgba(255, 250, 240, 0.94);
+      --text-dark: #2c1418;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      background: radial-gradient(circle at top, #6b1627 0%, #360912 65%, #1d0409 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(54, 9, 18, 0.88);
+      color: var(--soft-gold);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease;
+    }
+    .music-btn:hover { transform: scale(1.08); }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 22px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 28px 28px 18px 18px;
+      background: linear-gradient(180deg, rgba(90, 18, 32, 0.72) 0%, rgba(54, 9, 18, 0.92) 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .shloka {
+      color: var(--soft-gold);
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .shloka-sub {
+      color: rgba(241, 217, 140, 0.88);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 14px auto;
+    }
+
+    .invite-tag {
+      font-size: 0.92rem;
+      color: var(--soft-gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 4px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .couple-names {
+      font-family: 'Rozha One', serif;
+      font-size: clamp(2.5rem, 9vw, 3.5rem);
+      line-height: 1.22;
+      color: var(--cream);
+      text-shadow: 0 4px 18px rgba(0,0,0,0.4);
+    }
+
+    .sang {
+      font-size: 1.28rem;
+      color: var(--gold);
+      margin: 6px 0;
+      display: block;
+      font-family: 'Tiro Devanagari Hindi', serif;
+    }
+
+    .wedding-date-pill {
+      margin-top: 22px;
+      padding: 10px 22px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--soft-gold);
+      font-size: 1.08rem;
+    }
+
+    .venue-short {
+      margin-top: 10px;
+      font-size: 0.94rem;
+      color: rgba(252, 247, 238, 0.9);
+    }
+
+    .scroll-hint {
+      margin-top: 34px;
+      font-size: 0.88rem;
+      color: rgba(241, 217, 140, 0.82);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Rozha One', serif;
+      font-size: 1.78rem;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .card .divider {
+      background: linear-gradient(90deg, transparent, var(--maroon), transparent);
+      opacity: 0.45;
+    }
+
+    .intro-quote {
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: #462027;
+      margin-bottom: 18px;
+    }
+
+    .person-block {
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(90, 18, 32, 0.05);
+      border: 1px dashed rgba(90, 18, 32, 0.25);
+      margin: 10px 0;
+    }
+    .person-name {
+      font-family: 'Rozha One', serif;
+      font-size: 1.58rem;
+      color: var(--maroon);
+    }
+    .person-desc {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #3f1d24;
+      margin-top: 4px;
+    }
+
+    .event-day {
+      text-align: left;
+      background: #fff;
+      border-left: 4px solid var(--maroon);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(90, 18, 32, 0.08);
+    }
+
+    .event-date {
+      font-family: 'Rozha One', serif;
+      font-size: 1.18rem;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding-bottom: 4px;
+    }
+
+    .event-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 0.97rem;
+      line-height: 1.48;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.1);
+    }
+    .event-row:last-child { border-bottom: none; }
+
+    .event-name {
+      font-weight: 600;
+      color: #2c1418;
+    }
+    .event-time {
+      color: var(--maroon);
+      white-space: nowrap;
+      font-size: 0.92rem;
+    }
+    .event-place {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #5c333b;
+      background: rgba(212, 175, 55, 0.14);
+      padding: 7px 10px;
+      border-radius: 8px;
+      line-height: 1.55;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .time-box {
+      background: var(--maroon);
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 12px 4px;
+      border: 1px solid var(--gold);
+    }
+    .time-num {
+      font-family: 'Rozha One', serif;
+      font-size: 1.55rem;
+      color: var(--soft-gold);
+      display: block;
+    }
+    .time-label {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .family-group {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .family-group:last-child { margin-bottom: 0; }
+    .family-heading {
+      display: inline-block;
+      font-family: 'Rozha One', serif;
+      color: var(--maroon);
+      font-size: 1.18rem;
+      border-bottom: 1.5px solid var(--gold);
+      margin-bottom: 6px;
+      padding: 0 8px;
+    }
+    .family-names {
+      font-size: 0.97rem;
+      line-height: 1.72;
+      color: #3a1a20;
+    }
+
+    .map-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #741a2b, #4a0e1a);
+      color: var(--soft-gold);
+      text-decoration: none;
+      border: 1.5px solid var(--gold);
+      font-size: 0.96rem;
+      box-shadow: 0 6px 18px rgba(90, 18, 32, 0.28);
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(241, 217, 140, 0.8);
+      font-size: 0.88rem;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="petals"></canvas>
+
+  <audio id="bgMusic" loop>
+    <source src="wedding-music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="musicBtn" aria-label="संगीत चालू या बंद करें">🎵</button>
+
+  <main class="container">
+
+    <!-- मुख्य पृष्ठ -->
+    <section class="hero reveal visible">
+      <div class="shloka">॥ श्री गणेशाय नमः ॥</div>
+      <div class="shloka-sub">
+        वक्रतुंड महाकाय सूर्यकोटि समप्रभ।<br>
+        निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+      </div>
+      <div class="divider"></div>
+      <div class="invite-tag">मंगल परिणयोत्सव</div>
+
+      <h1 class="couple-names">
+        ग्रीष्मा
+        <span class="sang">संग</span>
+        नवदीप
+      </h1>
+
+      <div class="wedding-date-pill">बुधवार, 27 जनवरी 2027</div>
+      <div class="venue-short">कांति पैलेस, त्रिमूर्ति चौराहा, धार (म.प्र.)</div>
+
+      <div class="scroll-hint">नीचे स्क्रॉल करें ↓</div>
+    </section>
+
+    <!-- स्नेह निमंत्रण एवं वर-वधू परिचय -->
+    <section class="card reveal">
+      <h2 class="section-title">स्नेह निमंत्रण</h2>
+      <div class="divider"></div>
+      <p class="intro-quote">
+        स्नेही स्वजन,<br>
+        रिश्तों की सुगंध और स्नेह की मिठास से जीवन के आँगन महकते हैं। दो परिवारों के प्रेम एवं संस्कारों के संग दो जीवन एक नए बंधन में बंधने जा रहे हैं। इस शुभ प्रसंग पर...
+      </p>
+
+      <div class="person-block">
+        <div class="person-name">सौ. कां. ग्रीष्मा</div>
+        <div class="person-desc">
+          सुपौत्री : स्व. श्रीमती कमलाबाई एवं स्व. श्री बलीरामजी लाड़<br>
+          सुपुत्री : सौ. ममता एवं श्री संजय लाड़
+        </div>
+      </div>
+
+      <div class="sang" style="color: var(--maroon); font-weight: bold;">संग</div>
+
+      <div class="person-block">
+        <div class="person-name">चि. नवदीप</div>
+        <div class="person-desc">
+          सुपौत्र : स्व. श्रीमती विमलबाई एवं स्व. श्री साहेबरावजी इंगले<br>
+          सुपुत्र : सौ. अनिता एवं श्रीमान् जितेन्द्रजी इंगले
+        </div>
+      </div>
+
+      <p class="intro-quote" style="margin-top: 14px; margin-bottom: 0;">
+        के <strong>॥ मंगल परिणयोत्सव ॥</strong> पर नवजीवन की ओर अग्रसर नवयुगल को आशीर्वाद प्रदान कर हमें गौरवान्वित करें।
+      </p>
+    </section>
+
+    <!-- उलटी गिनती -->
+    <section class="card reveal">
+      <h2 class="section-title">शुभ मुहूर्त की उलटी गिनती</h2>
+      <div class="divider"></div>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">दिन</span></div>
+        <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">घंटे</span></div>
+        <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">मिनट</span></div>
+        <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">सेकंड</span></div>
+      </div>
+    </section>
+
+    <!-- मांगलिक कार्यक्रम -->
+    <section class="card reveal">
+      <h2 class="section-title">मांगलिक कार्यक्रम</h2>
+      <div class="divider"></div>
+
+      <div class="event-day">
+        <div class="event-date">शनिवार, 23 जनवरी 2027</div>
+        <div class="event-row">
+          <span class="event-name">श्री गणेश पूजन एवं श्री सत्यनारायणजी की कथा</span>
+          <span class="event-time">निज निवास</span>
+        </div>
+      </div>
+
+      <div class="event-day">
+        <div class="event-date">मंगलवार, 26 जनवरी 2027</div>
+        <div class="event-row">
+          <span class="event-name">मांगलिक कार्यक्रम</span>
+          <span class="event-time">प्रातः 9:30 बजे</span>
+        </div>
+        <div class="event-row">
+          <span class="event-name">साखर पुड़ा</span>
+          <span class="event-time">दोप. 12:15 बजे</span>
+        </div>
+        <div class="event-row">
+          <span class="event-name">हल्दी</span>
+          <span class="event-time">दोपहर</span>
+        </div>
+        <div class="event-row">
+          <span class="event-name">डी. जे. नाईट</span>
+          <span class="event-time">सायं 7:00 बजे</span>
+        </div>
+        <div class="event-place">📍 स्थान : कांति पैलेस, त्रिमूर्ति चौराहा, धार (म.प्र.)</div>
+      </div>
+
+      <div class="event-day">
+        <div class="event-date">बुधवार, 27 जनवरी 2027</div>
+        <div class="event-row">
+          <span class="event-name">शुभ विवाह</span>
+          <span class="event-time">दोप. 12:34 बजे</span>
+        </div>
+        <div class="event-row">
+          <span class="event-name">आशीर्वाद समारोह एवं स्नेहभोज</span>
+          <span class="event-time">सायं 7:00 बजे से</span>
+        </div>
+        <div class="event-place">
+          📍 स्थान : कांति पैलेस, त्रिमूर्ति चौराहा, धार (म.प्र.)<br>
+          * बारात : श्रीमान् जितेन्द्रजी इंगले के यहाँ से आवेगी।
+        </div>
+      </div>
+
+      <a class="map-btn" href="https://www.google.com/maps/place/kanti+palace/@22.6011815,75.3086691,17z/data=!3m1!4b1!4m6!3m5!1s0x39623676648ae1e9:0x2629618fda2a3084!8m2!3d22.6011815!4d75.311244!16s%2Fg%2F1tm0rkc2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+        📍 विवाह स्थल का मार्ग देखें
+      </a>
+    </section>
+
+    <!-- परिवारजन -->
+    <section class="card reveal">
+      <h2 class="section-title">आत्मीय परिवारजन</h2>
+      <div class="divider"></div>
+
+      <div class="family-group">
+        <div class="family-heading">विनीत</div>
+        <div class="family-names">
+          श्रीमती शीला देशमुख<br>
+          सौ. ममता - संजय लाड़
+        </div>
+      </div>
+
+      <div class="family-group">
+        <div class="family-heading">ननिहाल पक्ष</div>
+        <div class="family-names">
+          श्रीमती सुरेखा - स्व. श्री अशोकजी कदम<br>
+          स्व. श्री दीपेशजी कदम<br>
+          पूनम कदम
+        </div>
+      </div>
+
+      <div class="family-group">
+        <div class="family-heading">दर्शनाभिलाषी</div>
+        <div class="family-names">हार्दिक, फाल्गुनी, चित्रांशी</div>
+      </div>
+
+      <div class="family-group">
+        <div class="family-heading">स्वागतातुर</div>
+        <div class="family-names">
+          सौ. अलका - संभाजी शिंदे<br>
+          सौ. प्रिया - रवि सावंत<br>
+          सौ. मिताली - राहुल सावंत
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>सस्नेह निमंत्रण • ग्रीष्मा संग नवदीप • 2027</p>
+      <p style="margin-top: 4px; opacity: 0.78;">डिज़ाइन : दिश्या.को (dishya.co)</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const targetDate = new Date('2027-01-27T12:34:00+05:30').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+      document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false;
+    musicBtn.addEventListener('click', () => {
+      if (playing) {
+        music.pause();
+        musicBtn.textContent = '🎵';
+      } else {
+        music.play().catch(() => {});
+        musicBtn.textContent = '⏸️';
+      }
+      playing = !playing;
+    });
+
+    const canvas = document.getElementById('petals');
+    const ctx = canvas.getContext('2d');
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const petals = Array.from({ length: 24 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3.5 + 1.5,
+      vy: Math.random() * 0.7 + 0.35,
+      vx: Math.random() * 0.5 - 0.25,
+      a: Math.random() * 0.55 + 0.25
+    }));
+
+    function drawPetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(241, 217, 140, ${p.a})`;
+        ctx.fill();
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y > canvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(drawPetals);
+    }
+    drawPetals();
+  </script>
+</body>
+</html>
