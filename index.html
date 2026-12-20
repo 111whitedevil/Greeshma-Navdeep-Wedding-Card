@@ -642,7 +642,7 @@
   <button class="audio-btn" id="audioToggle" title="Toggle Music" aria-label="Toggle Music">🔇</button>
 
   <!-- Tap to Open Overlay -->
-  <div class="cover-overlay" id="coverOverlay">
+  <div class="cover-overlay" id="coverOverlay" onclick="openInvite()" ontouchend="openInvite()">
     <div class="tap-circle"></div>
     <div class="tap-text">tap to open</div>
   </div>
@@ -758,4 +758,346 @@
       <div class="line-divider">◇</div>
 
       <div class="countdown">
-        <div><div class="count-num" id="days">00</div><div class="count-labe
+        <div><div class="count-num" id="days">00</div><div class="count-label">Days</div></div>
+        <div><div class="count-num" id="hours">00</div><div class="count-label">Hours</div></div>
+        <div><div class="count-num" id="minutes">00</div><div class="count-label">Minutes</div></div>
+        <div><div class="count-num" id="seconds">00</div><div class="count-label">Seconds</div></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="alt reveal" style="padding-top:10px;">
+      <div class="eyebrow">Mangalik Karyakram</div>
+      <div class="script-title">Our Vivah days</div>
+      <div class="line-divider">◇</div>
+
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-date">23<br />January<br />2027</div>
+          <div class="tl-axis"><div class="tl-dot"></div></div>
+          <div class="tl-desc">
+            Shree Ganesh Poojan &amp; Shree Satyanarayanji ki Katha<br />
+            <span style="font-size:14.5px; color:var(--brown-light);">(Nij Niwas)</span>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-date">26<br />January<br />2027</div>
+          <div class="tl-axis"><div class="tl-dot"></div></div>
+          <div class="tl-desc">
+            <strong>09:30 AM</strong> – Mangalik Karyakram<br />
+            <strong>12:15 PM</strong> – Sakhar Puda<br />
+            <strong>Afternoon</strong> – Haldi Ceremony<br />
+            <strong>07:00 PM</strong> – DJ Night
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-date">27<br />January<br />2027</div>
+          <div class="tl-axis"><div class="tl-dot"></div></div>
+          <div class="tl-desc">
+            <strong>12:34 PM</strong> – Shubh Vivah<br />
+            <strong>07:00 PM Onwards</strong> – Aashirwad Samaroh &amp; Snehbhoj
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="floral-wrap">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
+
+    <!-- FESTIVITIES -->
+    <section class="reveal">
+      <div class="eyebrow">The Festivities</div>
+      <div class="script-title">Days filled with joy</div>
+      <div class="line-divider">◇</div>
+
+      <div class="event-card">
+        <div class="event-title">Ganesh Poojan &amp; Satyanarayan Katha</div>
+        <div class="event-meta">Saturday, 23.01.27</div>
+        <div class="event-venue" style="margin-bottom:0;">Nij Niwas</div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">Sakhar Puda, Haldi &amp; DJ Night</div>
+        <div class="event-meta">Tuesday, 26.01.27<br />09:30 AM • Sakhar Puda 12:15 PM • DJ Night 7:00 PM</div>
+        <div class="event-venue">
+          Kanti Palace, Trimurti Chauraha<br />
+          Dhar (M.P.)
+        </div>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/kanti+palace/@22.6011815,75.3086691,17z/data=!3m1!4b1!4m6!3m5!1s0x39623676648ae1e9:0x2629618fda2a3084!8m2!3d22.6011815!4d75.311244!16s%2Fg%2F1tm0rkc2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">View on Google Maps</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">Shubh Vivah &amp; Reception</div>
+        <div class="event-meta">Wednesday, 27.01.27<br />Vivah 12:34 PM • Snehbhoj 7:00 PM Onwards</div>
+        <div class="event-venue">
+          Kanti Palace, Trimurti Chauraha, Dhar (M.P.)<br />
+          <span style="font-size:14.5px;">* Baraat will arrive from Shri Jitendraji Ingle's residence.</span>
+        </div>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/kanti+palace/@22.6011815,75.3086691,17z/data=!3m1!4b1!4m6!3m5!1s0x39623676648ae1e9:0x2629618fda2a3084!8m2!3d22.6011815!4d75.311244!16s%2Fg%2F1tm0rkc2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">View on Google Maps</a>
+      </div>
+    </section>
+
+    <div class="floral-wrap">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
+
+    <!-- BLESSING QUOTE -->
+    <section class="reveal">
+      <div class="eyebrow">With All Our Hearts</div>
+      <div class="script-title" style="font-size:34px; line-height:1.3;">
+        Two souls. One heart.<br />
+        One promise. Forever in God's love.
+      </div>
+      <p style="font-size:17px; font-style:italic; color:var(--brown-light); margin-top:16px;">
+        Rishton ki sugandh aur sneh ki mithaas se jeevan ke aangan mehakte hain. Your love, blessings, and presence are the greatest gifts we could ever ask for.
+      </p>
+    </section>
+
+    <div class="floral-wrap alt">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
+
+    <!-- VENUE CARD -->
+    <section class="alt reveal">
+      <div class="venue-card">
+        <div class="eyebrow">The Venue</div>
+        <div class="line-divider" style="margin:12px auto;">◇</div>
+        <img src="venue.jpg" alt="Kanti Palace, Dhar" />
+        <div class="script-title" style="color:#fff; font-size:34px; margin-bottom:6px;">
+          Kanti Palace
+        </div>
+        <p style="font-size:15px; color:#d6bc98; margin-bottom:16px; font-style:italic;">
+          Trimurti Chauraha, Dhar (M.P.)
+        </p>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/kanti+palace/@22.6011815,75.3086691,17z/data=!3m1!4b1!4m6!3m5!1s0x39623676648ae1e9:0x2629618fda2a3084!8m2!3d22.6011815!4d75.311244!16s%2Fg%2F1tm0rkc2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">View on Google Maps</a>
+      </div>
+    </section>
+
+    <!-- FAMILY DETAILS -->
+    <section class="reveal">
+      <div class="eyebrow">With Best Compliments From</div>
+      <div class="script-title">Our Loving Family</div>
+      <div class="line-divider">◇</div>
+
+      <div class="family-block">
+        <div class="family-heading">Vineet</div>
+        <div class="family-names">
+          Smt. Sheela Deshmukh<br />
+          Smt. Mamta &amp; Shri Sanjay Lad
+        </div>
+      </div>
+
+      <div class="family-block">
+        <div class="family-heading">Nanihal Paksh</div>
+        <div class="family-names">
+          Smt. Surekha &amp; Late Shri Ashokji Kadam<br />
+          Late Shri Dipeshji Kadam<br />
+          Poonam Kadam
+        </div>
+      </div>
+
+      <div class="family-block">
+        <div class="family-heading">Darshanabhilashi</div>
+        <div class="family-names">
+          Hardik, Falguni, Chitranshi
+        </div>
+      </div>
+
+      <div class="family-block">
+        <div class="family-heading">Swagatatur</div>
+        <div class="family-names">
+          Smt. Alka &amp; Sambhaji Shinde<br />
+          Smt. Priya &amp; Ravi Sawant<br />
+          Smt. Mitali &amp; Rahul Sawant
+        </div>
+      </div>
+    </section>
+
+    <div class="floral-wrap">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-arch">
+        <div class="footer-names">Greeshma &amp; Navdeep</div>
+        <div class="eyebrow">January 27, 2027 • Kanti Palace, Dhar</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    var isPlaying = false;
+    var inviteOpened = false;
+
+    function playMusic() {
+      var bgMusic = document.getElementById('bgMusic');
+      var audioToggle = document.getElementById('audioToggle');
+      if (!bgMusic) return;
+      try {
+        var playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise.then(function () {
+            isPlaying = true;
+            if (audioToggle) audioToggle.textContent = '🔊';
+          }).catch(function () {
+            isPlaying = false;
+            if (audioToggle) audioToggle.textContent = '🔇';
+          });
+        }
+      } catch (e) {}
+    }
+
+    function openInvite() {
+      if (inviteOpened) return;
+      inviteOpened = true;
+      var coverOverlay = document.getElementById('coverOverlay');
+      if (coverOverlay) {
+        coverOverlay.classList.add('hidden');
+        coverOverlay.style.opacity = '0';
+        coverOverlay.style.visibility = 'hidden';
+        coverOverlay.style.pointerEvents = 'none';
+        setTimeout(function () {
+          coverOverlay.style.display = 'none';
+        }, 900);
+      }
+      document.body.classList.remove('locked');
+      document.body.style.overflow = 'auto';
+      playMusic();
+      try { initScratch(); } catch (e) {}
+    }
+
+    var audioToggle = document.getElementById('audioToggle');
+    if (audioToggle) {
+      audioToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var bgMusic = document.getElementById('bgMusic');
+        if (!bgMusic) return;
+        if (isPlaying) {
+          bgMusic.pause();
+          audioToggle.textContent = '🔇';
+          isPlaying = false;
+        } else {
+          playMusic();
+        }
+      });
+    }
+
+    // Smooth Scroll Reveal
+    try {
+      var revealItems = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          } else if (entry.target.closest('.royal-page')) {
+            entry.target.classList.remove('visible');
+          }
+        });
+      }, { threshold: 0.22 });
+      revealItems.forEach(function (el) { observer.observe(el); });
+    } catch (e) {}
+
+    // Live Countdown Timer (27 Jan 2027, 12:34 PM IST)
+    var targetDate = new Date('2027-01-27T12:34:00+05:30').getTime();
+    function updateCountdown() {
+      var diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Scratch to Reveal (Auto-reveals at 35%)
+    var canvas = document.getElementById('scratchCanvas');
+    var ctx = canvas ? canvas.getContext('2d') : null;
+    var revealed = false;
+
+    function initScratch() {
+      if (!canvas || !ctx) return;
+      var w = canvas.offsetWidth;
+      var h = canvas.offsetHeight;
+      if (!w || !h) return;
+      canvas.width = w;
+      canvas.height = h;
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#d6b482');
+      grad.addColorStop(0.5, '#f0dec2');
+      grad.addColorStop(1, '#c59c62');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#4e3629';
+      ctx.font = '500 12px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCRATCH TO REVEAL DATE', w / 2, h / 2 + 4);
+    }
+    try { initScratch(); } catch (e) {}
+
+    function checkReveal() {
+      if (revealed || !canvas || !ctx || canvas.width === 0) return;
+      var imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      var cleared = 0;
+      var total = imgData.length / 4;
+      for (var i = 3; i < imgData.length; i += 40) {
+        if (imgData[i] < 128) cleared++;
+      }
+      if (cleared / (total / 10) > 0.35) {
+        revealed = true;
+        canvas.style.opacity = '0';
+        setTimeout(function () { canvas.style.display = 'none'; }, 700);
+      }
+    }
+
+    var scratching = false;
+    function scratch(e) {
+      if (!scratching || revealed || !canvas || !ctx) return;
+      var rect = canvas.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(clientX - rect.left, clientY - rect.top, 26, 0, Math.PI * 2);
+      ctx.fill();
+      checkReveal();
+    }
+    if (canvas) {
+      canvas.addEventListener('mousedown', function () { scratching = true; });
+      window.addEventListener('mouseup', function () { scratching = false; });
+      canvas.addEventListener('mousemove', scratch);
+      canvas.addEventListener('touchstart', function (e) { scratching = true; scratch(e); }, { passive: true });
+      window.addEventListener('touchend', function () { scratching = false; });
+      canvas.addEventListener('touchmove', function (e) { if (scratching) e.preventDefault(); scratch(e); }, { passive: false });
+    }
+
+    // Photo Slider
+    var slides = document.querySelectorAll('.slide');
+    var dotsContainer = document.getElementById('dotsContainer');
+    var currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach(function (s, i) { s.classList.toggle('active', i === index); });
+      if (dotsContainer) {
+        dotsContainer.querySelectorAll('.dot').forEach(function (d, i) { d.classList.toggle('active', i === index); });
+      }
+      currentSlide = index;
+    }
+
+    if (dotsContainer && slides.length > 0) {
+      slides.forEach(function (_, i) {
+        var dot = document.createElement('button');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Photo ' + (i + 1));
+        dot.addEventListener('click', function () { showSlide(i); });
+        dotsContainer.appendChild(dot);
+      });
+      setInterval(function () {
+        showSlide((currentSlide + 1) % slides.length);
+      }, 3800);
+    }
+  </script>
+</body>
+</html>
