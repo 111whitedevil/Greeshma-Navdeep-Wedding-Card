@@ -1,1 +1,1 @@
-# Greeshma-Navdeep-Wedding-Card
+# Grishma-Navdeep-Wedding-Card
